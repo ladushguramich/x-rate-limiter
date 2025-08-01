@@ -1,0 +1,12 @@
+rate-limits:
+  endpoints:
+    - path: /limit/post
+      method: POST
+      capacity: 2
+      refill-tokens: 2
+      duration-seconds: 60
+    - path: /limit/get-post
+      method: GET
+      capacity: 6
+      refill-tokens: 6
+      duration-seconds: 60
