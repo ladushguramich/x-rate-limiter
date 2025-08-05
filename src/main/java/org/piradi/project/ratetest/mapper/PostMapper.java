@@ -20,7 +20,8 @@ public class PostMapper {
 
     public static PostResponse mapEntityToResponse(Post entity) {
         PostResponse response = new PostResponse();
-        response.setAuthor(entity.getAuthor());
+
+        response.setId(entity.getId());
         response.setTitle(entity.getTitle());
         response.setContent(entity.getContent());
         response.setAuthor(entity.getAuthor());

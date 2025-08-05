@@ -26,17 +26,27 @@ public class RateLimitingFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
 
         String userKey = request.getHeader("user-key");
-        String clientIp = request.getRemoteAddr(); //need to change on the example: userId:project:/posts
+        String projectName = request.getHeader("project-name");
+        String clientIp = request.getRemoteAddr();
 
         String method = request.getMethod();
         String path = request.getRequestURI();
 
+
+        System.out.println("Request Header: " + userKey);
+        System.out.println("Request Header: " + projectName);
         System.out.println("Request Method: " + method);
         System.out.println("Request Path: " + path);
 
         String keyPrefix = userKey != null && !userKey.isBlank()
                 ? "user-key:" + userKey
                 : "client-ip:" + clientIp;
+
+        if (projectName != null && !projectName.isBlank()) {
+            keyPrefix += ":" + projectName + ":";
+        } else {
+            keyPrefix += ":default-project:";
+        }
 
         String rateKey = keyPrefix + ":" + method + ":" + path;
 
@@ -50,5 +60,6 @@ public class RateLimitingFilter extends OncePerRequestFilter {
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.getWriter().write("--kutuma-kutu. rate limit exceeded {429}. kutuma-kutu--");
         }
+        System.out.println(keyPrefix + path);
     }
 }
